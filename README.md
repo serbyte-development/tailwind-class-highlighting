@@ -5,7 +5,7 @@
 
 
 [![Visual Studio Marketplace Version](https://img.shields.io/visual-studio-marketplace/v/serbytedevelopment.tailwind-class-highlighting)](https://marketplace.visualstudio.com/items?itemName=serbytedevelopment.tailwind-class-highlighting)
-[![Visual Studio Marketplace Installs](https://img.shields.io/visual-studio-marketplace/i/serbytedevelopment.tailwind-class-highlighting)](https://marketplace.visualstudio.com/items?itemName=serbytedevelopment.tailwind-class-highlighting)
+
 [![Open VSX Version](https://img.shields.io/open-vsx/v/serbytedevelopment/tailwind-class-highlighting)](https://open-vsx.org/extension/serbytedevelopment/tailwind-class-highlighting)
 
 
