@@ -2,7 +2,7 @@
   "name": "tailwind-class-highlighting",
   "displayName": "Tailwind Class Highlighting",
   "description": "Fast, subtle Tailwind CSS v4 class highlighting for VS Code and Cursor.",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "publisher": "serbytedevelopment",
   "license": "MIT",
   "icon": "images/icon.png",
@@ -10,7 +10,7 @@
     "type": "git",
     "url": "https://github.com/Serbyte-Development/tailwind-class-highlighting.git"
   },
-  "homepage": "https://github.com/Serbyte-Development/tailwind-class-highlighting#readme",
+  "homepage": "https://www.serbyte.net/open-source/tailwind-class-highlighting",
   "bugs": {
     "url": "https://github.com/Serbyte-Development/tailwind-class-highlighting/issues"
   },

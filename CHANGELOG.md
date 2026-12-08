@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+- Link the extension homepage to the official Serbyte extension page for publisher verification.
+
 ## 0.2.0
 
 - Cache variant-family classifications per loaded CSS design system, including generic/unknown results, and discard that cache when a fresh validator is loaded.
