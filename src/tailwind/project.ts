@@ -83,7 +83,8 @@ const containerVariantPattern = /^@(?:(?:min|max)-)?(.+)$/
 const standardBreakpointVariantRoots = new Set(['min', 'max', '@', '@min', '@max'])
 const variantRootSeparatorPattern = /[-/]/
 const majorVersionPattern = /^(\d+)/
-const tailwindImportPattern = /@import\s+(?:url\(\s*)?["']tailwindcss["']/m
+const tailwindImportPattern =
+  /@import\s+(?:url\(\s*)?["']tailwindcss(?:\/utilities(?:\.css)?)?["']/m
 const stylesheetImportPattern = /@import\s+(?:url\(\s*)?["']([^"']+)["']/g
 const cssCommentPattern = /\/\*[\s\S]*?\*\//g
 

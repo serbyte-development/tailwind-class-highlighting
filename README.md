@@ -112,7 +112,9 @@ Candidate extraction is powered by a bundled, lazy `@tailwindcss/oxide` scanner.
 
 This means project-defined Tailwind features such as `@utility`, `@custom-variant`, custom theme values, custom breakpoints, and custom container-query names work without waiting for this extension to add matching utility rules.
 
-For Tailwind v4, `@import "tailwindcss"` is the project anchor. The extension finds those imports within the document's workspace/package boundary, follows relative CSS importers upward to the top-level root, and keeps multiple Tailwind entrypoints isolated. It never searches above the active VS Code workspace folder, and if two roots are equally plausible it leaves the document unchanged rather than guessing.
+The extension detects Tailwind v4 projects through `@import "tailwindcss"` or a separate import of `tailwindcss/utilities.css` or `tailwindcss/utilities`. You can omit Preflight. Importing only the theme or Preflight does not enable highlighting.
+
+The extension finds those imports within the document's workspace/package boundary, follows relative CSS importers upward to the top-level root, and keeps multiple Tailwind entrypoints isolated. It never searches above the active VS Code workspace folder, and if two roots are equally plausible it leaves the document unchanged.
 
 Tailwind CSS v3 and earlier are intentionally unsupported. If no local Tailwind v4 project can be resolved, or its design system cannot be loaded, the extension leaves the document unchanged rather than guessing which classes are Tailwind.
 

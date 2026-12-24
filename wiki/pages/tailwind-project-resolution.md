@@ -13,7 +13,7 @@ paths:
 
 `src/tailwind/project.ts` walks ancestor package boundaries inside the supplied workspace boundary and stops as soon as the nearest local `tailwindcss` install resolves, avoiding unnecessary parent-package work. Files outside a workspace have no supplied boundary, so lookup may continue toward filesystem root.
 
-Only Tailwind v4 loads. CSS entrypoints use exact `@import "tailwindcss"` anchors. Cold discovery processes directory and stylesheet reads in bounded batches so independent I/O overlaps without unbounded filesystem fan-out; relative CSS importers are then followed upward to top-level roots. Nearest entrypoint to document wins; equal-distance entrypoints return no project.
+Only Tailwind v4 loads. CSS entrypoints require an `@import` of `tailwindcss`, `tailwindcss/utilities.css`, or `tailwindcss/utilities`. Theme and Preflight imports alone do not qualify. Cold discovery processes directory and stylesheet reads in bounded batches and follows relative CSS importers upward to top-level roots. The nearest entrypoint to the document wins. Equal-distance entrypoints return no project.
 
 ## Design System
 

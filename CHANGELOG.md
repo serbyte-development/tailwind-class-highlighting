@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.2
+
+- Fix missing highlighting in Tailwind v4 projects that import `tailwindcss/utilities.css` or `tailwindcss/utilities` separately, including setups that omit Preflight.
+
 ## 0.2.1
 
 - Link the extension homepage to the official Serbyte extension page for publisher verification.

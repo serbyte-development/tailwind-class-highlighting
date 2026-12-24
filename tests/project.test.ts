@@ -22,6 +22,20 @@ function requireProject(project: TailwindProject | null): TailwindProject {
   return project
 }
 
+async function createV4Project(): Promise<string> {
+  const root = await mkdtemp(path.join(tmpdir(), 'tailwind-v4-'))
+  temporaryDirectories.push(root)
+  await mkdir(path.join(root, 'node_modules'), { recursive: true })
+  const require = createRequire(path.resolve('package.json'))
+  await symlink(
+    path.dirname(require.resolve('tailwindcss/package.json')),
+    path.join(root, 'node_modules/tailwindcss'),
+    process.platform === 'win32' ? 'junction' : 'dir',
+  )
+  await writeFile(path.join(root, 'package.json'), '{"private":true}')
+  return root
+}
+
 afterEach(async () => {
   await Promise.all(
     temporaryDirectories.splice(0).map((directory) => rm(directory, { recursive: true })),
@@ -80,6 +94,36 @@ describe('TailwindProjectManager', () => {
     ).toEqual(new Set(['project-card']))
   })
 
+  it.each(['tailwindcss/utilities.css', 'tailwindcss/utilities'])(
+    'loads split imports with %s and no Preflight',
+    async (utilities) => {
+      const root = await createV4Project()
+      const stylesheet = path.join(root, 'styles.css')
+      await writeFile(
+        stylesheet,
+        `@import "tailwindcss/theme.css" layer(theme);
+         @import "${utilities}" layer(utilities);`,
+      )
+      const manager = new TailwindProjectManager()
+      const project = requireProject(await manager.getProject(path.join(root, 'App.tsx'), root))
+
+      expect(project.entrypoint).toBe(stylesheet)
+      expect(
+        project.validator.getValidCandidates(['flex', 'md:hover:bg-red-500', 'custom']),
+      ).toEqual(new Set(['flex', 'md:hover:bg-red-500']))
+    },
+  )
+
+  it.each(['tailwindcss/theme.css', 'tailwindcss/preflight.css'])(
+    'ignores a standalone %s import',
+    async (stylesheet) => {
+      const root = await createV4Project()
+      await writeFile(path.join(root, 'styles.css'), `@import "${stylesheet}";`)
+      const manager = new TailwindProjectManager()
+      await expect(manager.getProject(path.join(root, 'App.tsx'), root)).resolves.toBeNull()
+    },
+  )
+
   it('feeds project-defined Tailwind classes through the normal highlighting pipeline', async () => {
     const manager = new TailwindProjectManager()
     const project = requireProject(
@@ -137,16 +181,7 @@ describe('TailwindProjectManager', () => {
   })
 
   it('refreshes real Tailwind classifications and validity after custom-variant CSS edits', async () => {
-    const root = await mkdtemp(path.join(tmpdir(), 'tailwind-custom-variant-refresh-'))
-    temporaryDirectories.push(root)
-    await mkdir(path.join(root, 'node_modules'), { recursive: true })
-    const require = createRequire(path.resolve('package.json'))
-    await symlink(
-      path.dirname(require.resolve('tailwindcss/package.json')),
-      path.join(root, 'node_modules/tailwindcss'),
-      process.platform === 'win32' ? 'junction' : 'dir',
-    )
-    await writeFile(path.join(root, 'package.json'), '{"private":true}')
+    const root = await createV4Project()
     const stylesheet = path.join(root, 'app.css')
     const document = path.join(root, 'component.tsx')
     await writeFile(stylesheet, '@import "tailwindcss";')
