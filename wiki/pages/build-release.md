@@ -31,7 +31,9 @@ paths:
 
 `.oss-release.yaml` routes tagged `package.yml` artifacts to GitHub Release, Visual Studio Marketplace, and Open VSX. The release orchestrator uses the six platform-specific VSIX artifacts rather than rebuilding registry packages independently.
 
-CI uses Node 24. Linux runs the complete `verify` gate and host packaging, while lightweight macOS and Windows jobs run path-sensitive tests. The Package workflow follows the same pattern: full validation once on Linux, tests on representative macOS/Windows hosts, then six OS/architecture jobs that only install and package their native target. This preserves cross-platform coverage without repeating lint/typecheck/full validation six times. Workflows use the current Node-24-generation official GitHub actions and do not publish to registries.
+CI uses Node 24 and skips pushes of release tags matching `v*`. Linux runs `verify` and host packaging. macOS ARM64 and Windows x64 run the test suite.
+
+For release tags and manual runs, Package validates on Linux before starting six native builds in parallel. The macOS ARM64 (`macos-26`) and Windows x64 jobs each run the tests before packaging on the same runner. If a platform fails, the other builds can finish, but the release still requires all six artifacts. CI and Package do not publish to registries.
 
 `.vscodeignore` keeps source, tests, benchmarks, wiki, build plans, scripts, secrets/env files, source maps, lockfile, Biome/Node-version files, and build config out of VSIX payload.
 

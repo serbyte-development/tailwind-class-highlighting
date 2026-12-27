@@ -2,7 +2,7 @@
   "version": 1,
   "pages": {
     "pages/build-release.md": {
-      "fingerprint": "sha256:121e3cb6fefefed8246a43d158732ffa75f2649f452bab72b021cc948dc1006e"
+      "fingerprint": "sha256:7401e16f99414c244561b6cf2c8d7a3b645f3e5de7e8ba9420edbda4981ad7b3"
     },
     "pages/extension-runtime.md": {
       "fingerprint": "sha256:3f50e4d3c05ed02db359fec841fce6743951bafd383eddef24ddf68d9e128299"
